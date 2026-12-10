@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171318">
+  <title>My Portfolio | Rose Noir</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #171318;
+      --surface: #211b22;
+      --pink: #C77D98;
+      --pink-light: #F2B6CB;
+      --white: #ffffff;
+      --muted: #b9aeb7;
+      --glass: rgba(199, 125, 152, 0.16);
+      --border: rgba(255, 255, 255, 0.13);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1050px;
+      padding: 14px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(199, 125, 152, 0.20);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pink-light);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-light);
+    }
+
+    /* GENERAL */
+
+    section {
+      padding: 110px 9%;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 25px;
+      color: var(--pink-light);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* HOME */
+
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(199,125,152,0.17), transparent 35%),
+        var(--bg);
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .hero-content .intro {
+      color: var(--pink);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 75px);
+      line-height: 1.15;
+      margin: 15px 0;
+    }
+
+    .hero-content h1 span {
+      color: var(--pink-light);
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 27px;
+      background: var(--pink);
+      color: #171318;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--pink-light);
+      transform: translateY(-3px);
+    }
+
+    /* ABOUT */
+
+    #about {
+      background: #1c171e;
+    }
+
+    .about-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 35px;
+      backdrop-filter: blur(10px);
+    }
+
+    .about-card p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .about-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .info-item {
+      background: var(--glass);
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .info-item h3 {
+      color: var(--pink-light);
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .info-item p {
+      margin: 0;
+      color: var(--white);
+    }
+
+    /* PROJECTS */
+
+    #projects {
+      background: var(--bg);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--pink);
+      background: rgba(199,125,152,0.09);
+    }
+
+    .project-card h3 {
+      color: var(--pink-light);
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .project-card a {
+      color: var(--pink-light);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    #contact {
+      background: #1c171e;
+    }
+
+    .contact-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .email {
+      color: var(--pink-light);
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+      nav {
+        width: 94%;
+        padding: 12px 15px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      section {
+        padding: 100px 6%;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+
+      .about-info {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card,
+      .contact-card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">KBLB.</div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="container">
+      <div class="hero-content reveal">
+        <p class="intro">Welcome to my portfolio</p>
+
+        <h1>
+          Hi, I'm <span>Kiel Benedict</span><br>
+          L. Benitez.
+        </h1>
+
+        <p>
+          A creative and passionate STEM student who believes in
+          continuous learning, self-development, and turning ideas
+          into meaningful experiences.
+        </p>
+
+        <a href="#about" class="btn">Explore My Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container reveal">
+      <h2 class="section-title">About Me</h2>
+
+      <div class="about-card">
+        <p>
+          I am Kiel Benedict L. Benitez, a Senior High School student
+          with an interest in creativity, technology, leadership,
+          and personal development.
+        </p>
+
+        <p>
+          I enjoy exploring different opportunities that allow me
+          to improve my abilities, express my creativity, and work
+          with other people. I believe that every experience is an
+          opportunity to learn something new.
+        </p>
+
+        <div class="about-info">
+          <div class="info-item">
+            <h3>Name</h3>
+            <p>Kiel Benedict L. Benitez</p>
+          </div>
+
+          <div class="info-item">
+            <h3>Education</h3>
+            <p>Senior High School</p>
+          </div>
+
+          <div class="info-item">
+            <h3>Field</h3>
+            <p>STEM Student</p>
+          </div>
+
+          <div class="info-item">
+            <h3>Interests</h3>
+            <p>playing rubiks cube</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container reveal">
+      <h2 class="section-title">My Projects</h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <h3>Financial Dashboard</h3>
+          <p>
+            An Excel-based financial dashboard showcasing
+            data organization and presentation.
+          </p>
+          <a href="https://drive.google.com/file/d/1ldzduR7iysSXHLLpydno8vvyn__zrQb4/view?usp=drivesdk" target="_blank">
+            View Project →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <h3>Mini Presentation</h3>
+          <p>
+            A visual presentation created using Canva
+            to communicate ideas effectively.
+          </p>
+          <a href="https://drive.google.com/file/d/17anWC2Zva1r1R7t8eEexkVn3JturQBLd/view?usp=drivesdk" target="_blank">
+            View Project →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <h3>Sales Infographic</h3>
+          <p>
+            An infographic project presenting information
+            through creative visual elements.
+          </p>
+          <a href="https://drive.google.com/file/d/18VUnHyhDDFEf8OMnrAsAQV3lPn6p0fuw/view?usp=drivesdk" target="_blank">
+            View Project →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <h3>Design With Purpose</h3>
+          <p>
+            A creative design project focused on
+            communicating a meaningful message.
+          </p>
+          <a href="https://drive.google.com/drive/folders/1Ft4mPDan0BFgsMHIzNbF7EVVYNCPyWRL" target="_blank">
+            View Project 
+          </a>
+        </div>
+
+        <div class="project-card">
+          <h3>Create Canva Infographic</h3>
+          <p>
+            A visual storytelling project that combines
+            information and creative design.
+          </p>
+          <a href="https://drive.google.com/file/d/1hTD--j9cSu4lEp2YORsz3I5AuniJBZmN/view?usp=drivesdk" target="_blank">
+            View Project →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <h3>Video Advocacy</h3>
+          <p>
+            An advocacy video promoting equality,
+            respect, and kindness.
+          </p>
+          <a href="https://drive.google.com/file/d/1UAUHbg-jSO_Rfit0rX1Xc0NXdsLhi29f/view?usp=drivesdk" target="_blank">
+            View Project →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container reveal">
+      <h2 class="section-title">Contact Me</h2>
+
+      <div class="contact-card">
+        <p>
+          Have a question, collaboration idea, or opportunity?
+          Feel free to reach out.
+        </p>
+
+        <a class="email" href="mailto:yewkieru@gmail.com">
+          yewkieru@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2026 Kiel Benedict L. Benitez. All Rights Reserved.
+    </p>
+    <p>Designed with Rose Noir.</p>
+  </footer>
+
+  <!-- SCROLL ANIMATION -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>
